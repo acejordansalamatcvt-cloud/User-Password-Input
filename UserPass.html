@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Username & Password Input</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: #1976d2;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+
+    .success {
+      color: green;
+      font-size: 1em;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <input type="text" id="username" placeholder="Enter Username" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+    <button onclick="register()">Register</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function register() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      // Reset message
+      message.innerHTML = "";
+      message.className = "";
+
+      // Validation rules
+      if (password.length < 8) {
+        message.innerHTML = "❌ Password must be at least 8 characters long.";
+        message.className = "error";
+        return;
+      }
+
+      if (/^\d+$/.test(password)) {
+        message.innerHTML = "❌ Password cannot consist of only numbers.";
+        message.className = "error";
+        return;
+      }
+
+      if (!( /[A-Z]/.test(password) && /[a-z]/.test(password) )) {
+        message.innerHTML = "❌ Password must contain both uppercase and lowercase letters.";
+        message.className = "error";
+        return;
+      }
+
+      // If all validations pass
+      message.innerHTML = "✅ Registration successful for user: " + username;
+      message.className = "success";
+    }
+  </script>
+</body>
+</html>
